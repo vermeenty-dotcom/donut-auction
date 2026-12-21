@@ -33,7 +33,7 @@ public final class AuctionHud {
         int cx = w / 2;
         int itemSize = Math.round(16 * cfg.itemScale);
         int cy = (int) (h * cfg.height);
-        int bob = Math.round((float) Math.sin(t * 2.2f) * 3f);
+        float bob = (float) Math.sin(t * 1.8f) * 3f;
 
         float intro = easeOutBack(Math.min(1f, t / 0.6f));
         float spinP = AuctionState.spinStartMs < 0 ? 1f : Math.min(1f, (now - AuctionState.spinStartMs) / (float) SPIN_MS);
@@ -63,7 +63,7 @@ public final class AuctionHud {
         // ---- the item (3D, sharp) ----
         int size = Math.max(8, Math.round(itemSize * intro * (1f + (spinP < 1f ? 0.18f * (float) Math.sin(spinP * Math.PI) : 0f))));
         float yaw = (float) Math.sin(t * 1.1f) * 0.45f + spin;
-        Item3D.draw(ctx, AuctionState.item, cx, cy + bob, size, yaw, 0.12f);
+        Item3D.draw(ctx, AuctionState.item, cx, cy, size, yaw, 0.12f, bob);
 
         // ---- timer pill above the item ----
         int pillY = cy - itemSize / 2 - 26;

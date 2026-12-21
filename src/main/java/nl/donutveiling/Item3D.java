@@ -47,15 +47,20 @@ public final class Item3D {
      * @param yaw   draaiing om de verticale as (radialen)
      */
     public static void draw(DrawContext ctx, ItemStack stack, int cx, int cy, int size, float yaw, float tilt) {
+        draw(ctx, stack, cx, cy, size, yaw, tilt, 0f);
+    }
+
+    /** @param offsetY smooth (sub-pixel) vertical offset in GUI pixels */
+    public static void draw(DrawContext ctx, ItemStack stack, int cx, int cy, int size, float yaw, float tilt, float offsetY) {
         if (stack.isEmpty()) return;
         if (VeilingConfig.INSTANCE.render3D && !failed) {
             try {
                 ArmorStandEntity e = stand(stack);
                 if (e != null) {
-                    int half = (int) (size * 0.95f) + 2;
+                    int half = (int) (size * 0.95f) + 2 + (int) Math.ceil(Math.abs(offsetY));
                     float pxPerBlock = size / 0.62f * VeilingConfig.INSTANCE.item3DScale;
                     Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI).rotateX(tilt).rotateY((float) Math.PI + yaw);
-                    Vector3f tr = new Vector3f(0, VeilingConfig.INSTANCE.item3DHeadY, 0);
+                    Vector3f tr = new Vector3f(0, VeilingConfig.INSTANCE.item3DHeadY + offsetY / pxPerBlock, 0);
                     EntityRenderState st = InventoryScreenInvoker.donutveiling$renderState(e);
                     ctx.addEntity(st, pxPerBlock, tr, rot, null, cx - half, cy - half, cx + half, cy + half);
                     return;
@@ -65,11 +70,11 @@ public final class Item3D {
                 System.err.println("[DonutAuction] 3D item rendering failed, using 2D: " + t);
             }
         }
-        draw2D(ctx, stack, cx, cy, size, yaw);
+        draw2D(ctx, stack, cx, cy + offsetY, size, yaw);
     }
 
     /** Scherpe 2D-versie: alleen hele schaal-getallen, niet uitgerekt. */
-    public static void draw2D(DrawContext ctx, ItemStack stack, int cx, int cy, int size, float yaw) {
+    public static void draw2D(DrawContext ctx, ItemStack stack, float cx, float cy, int size, float yaw) {
         int scale = Math.max(1, Math.round(size / 16f));
         Matrix3x2fStack m = ctx.getMatrices();
         m.pushMatrix();

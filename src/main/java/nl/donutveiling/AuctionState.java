@@ -45,6 +45,8 @@ public final class AuctionState {
     public static long delayEndMs = 0;
     public static long endedMs = 0;
     private static int lastBeepSecond = -1;
+    /** How long SOLD / NOT SOLD stays on screen before everything resets. */
+    public static final long RESULT_SHOW_MS = 8000;
 
     public static void start(ItemStack stack) {
         item = stack.copy();
@@ -92,6 +94,7 @@ public final class AuctionState {
 
     public static void startTimer(int seconds) {
         if (!active) return;
+        if (phase == Phase.ENDED) newRound();
         if (seconds <= 0) seconds = VeilingConfig.INSTANCE.timerSeconds;
         phase = Phase.RUNNING;
         timerEndMs = System.currentTimeMillis() + seconds * 1000L;
@@ -120,10 +123,23 @@ public final class AuctionState {
         return String.format("%d:%02d", s / 60, s % 60);
     }
 
+    /** Fresh start: forget all payments of the previous auction. */
+    public static void newRound() {
+        resetBids();
+        phase = Phase.IDLE;
+        spinStartMs = -1;
+        flashMs = -1;
+    }
+
     /** Called every client tick. */
     public static void tick() {
         if (!active) return;
         long now = System.currentTimeMillis();
+        if (phase == Phase.ENDED && now - endedMs > RESULT_SHOW_MS) {
+            newRound();
+            msg(Text.literal("Ready for a new auction. All payments cleared.").formatted(Formatting.GRAY));
+            return;
+        }
         if (phase == Phase.RUNNING) {
             long rem = timerEndMs - now;
             beep(rem);

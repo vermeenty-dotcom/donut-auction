@@ -28,7 +28,8 @@ public class VeilingConfig {
     public int selectKey = GLFW.GLFW_KEY_B;
     /** Hoogte van het zwevende item (0 = bovenkant scherm, 1 = onderkant). */
     public float height = 0.27f;
-    public float itemScale = 3.5f;
+    public float itemScale = 2.6f;
+    public int configVersion = 2;
     /** Toets om het menu te openen (standaard Right Shift). */
     public int menuKey = GLFW.GLFW_KEY_RIGHT_SHIFT;
     /** Timer in seconden en de stream delay erna. */
@@ -70,7 +71,13 @@ public class VeilingConfig {
             if (Files.exists(FILE)) {
                 try (Reader r = Files.newBufferedReader(FILE)) {
                     VeilingConfig c = GSON.fromJson(r, VeilingConfig.class);
-                    if (c != null) INSTANCE = c;
+                    if (c != null) {
+                        if (c.configVersion < 2) {
+                            c.itemScale = 2.6f;
+                            c.configVersion = 2;
+                        }
+                        INSTANCE = c;
+                    }
                 }
             }
         } catch (Exception e) {
