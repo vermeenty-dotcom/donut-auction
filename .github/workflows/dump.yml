@@ -12,10 +12,11 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
-      - run: chmod +x gradlew && ./gradlew genSources --no-daemon -q || true
+      - run: chmod +x gradlew && (./gradlew genSources --no-daemon > /tmp/gen.log 2>&1 || true)
       - name: collect
         shell: bash
         run: |
+          set +e
           mkdir -p /tmp/out/src /tmp/out/javap
           SJ=$(find ~/.gradle .gradle -name "*sources.jar" 2>/dev/null | grep -i minecraft | grep -v fabric-api | head -1)
           echo "$SJ" > /tmp/out/sj.txt
@@ -36,6 +37,7 @@ jobs:
           FK=$(find ~/.gradle .gradle -name "*.jar" 2>/dev/null | grep -E "key-binding-api-v1" | grep -v sources | head -1)
           mkdir /tmp/fk && cd /tmp/fk && unzip -q "$FK"
           for c in $(find . -name "*.class" | grep -v impl | grep -v mixin); do javap -p -cp . "${c#./}" >> /tmp/out/javap/fabric_key.txt 2>&1; done
+          cp /tmp/gen.log /tmp/out/ ; find ~/.gradle .gradle -name '*.jar' 2>/dev/null | grep -iE 'minecraft|rendering|screen|key-binding' > /tmp/out/jars.txt
           cd /tmp/out && git init -q -b dump && git add -A
           git -c user.name=ci -c user.email=ci@localhost commit -qm dump
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" dump
