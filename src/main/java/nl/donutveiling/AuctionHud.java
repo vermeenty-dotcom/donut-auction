@@ -177,7 +177,7 @@ public final class AuctionHud {
             int a = (int) (255 * Math.max(0.05f, alpha));
             float py2 = cy - 8 * cfg.itemScale - 14 - age * 12 - idx * 11;
             float px2 = cx + 8 * cfg.itemScale + 18;
-            int rgb = p.newTop ? 0x55FF88 : 0xDDDDDD;
+            int rgb = p.newTop() ? 0x55FF88 : 0xDDDDDD;
             String txt = "+" + MoneyUtil.format(p.amount()) + " " + p.name();
             ctx.drawTextWithShadow(tr, Text.literal(txt), (int) px2, (int) py2, argb(a, rgb));
             idx++;
