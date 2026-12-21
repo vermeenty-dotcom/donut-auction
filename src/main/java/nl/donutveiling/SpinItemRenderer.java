@@ -34,8 +34,7 @@ public class SpinItemRenderer extends SpecialGuiElementRenderer<SpinItemState> {
     @Override
     protected void render(SpinItemState s, MatrixStack matrices) {
         MinecraftClient mc = MinecraftClient.getInstance();
-        matrices.scale(1f, -1f, 1f);
-        if (s.offsetY() != 0) matrices.translate(0f, -s.offsetY() / s.scale(), 0f);
+        if (s.offsetY() != 0) matrices.translate(0f, -s.offsetY() / s.scale(), 0f); // up/down float
         matrices.multiply(new Quaternionf().rotateX(s.tilt()).rotateY(s.yaw()));
         mc.gameRenderer.getDiffuseLighting().setShaderLights(
                 s.item().isSideLit() ? DiffuseLighting.Type.ITEMS_3D : DiffuseLighting.Type.ITEMS_FLAT);
