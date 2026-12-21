@@ -26,6 +26,7 @@ public class DonutVeilingClient implements ClientModInitializer {
 
     private static boolean openMenuNextTick = false;
     private static boolean keyWasDown = false;
+    private static boolean menuKeyWasDown = false;
 
     @Override
     public void onInitializeClient() {
@@ -66,6 +67,24 @@ public class DonutVeilingClient implements ClientModInitializer {
                                     AuctionState.msg(Text.literal("Bids cleared.").formatted(Formatting.GRAY));
                                     return 1;
                                 }))
+                        .then(ClientCommandManager.literal("timer")
+                                .executes(c -> { AuctionState.startTimer(VeilingConfig.INSTANCE.timerSeconds); return 1; })
+                                .then(ClientCommandManager.argument("time", StringArgumentType.word())
+                                        .executes(c -> {
+                                            int sec = AuctionScreen.parseDur(StringArgumentType.getString(c, "time"));
+                                            if (sec <= 0) {
+                                                AuctionState.msg(Text.literal("Invalid time. Example: /dauction timer 2m").formatted(Formatting.RED));
+                                                return 0;
+                                            }
+                                            if (!AuctionState.active) {
+                                                AuctionState.msg(Text.literal("Pick an item first.").formatted(Formatting.RED));
+                                                return 0;
+                                            }
+                                            VeilingConfig.INSTANCE.timerSeconds = sec;
+                                            VeilingConfig.save();
+                                            AuctionState.startTimer(sec);
+                                            return 1;
+                                        })))
                         .then(ClientCommandManager.literal("min")
                                 .then(ClientCommandManager.argument("amount", StringArgumentType.word())
                                         .executes(c -> {
@@ -76,6 +95,7 @@ public class DonutVeilingClient implements ClientModInitializer {
                                             }
                                             VeilingConfig.INSTANCE.minPrice = v;
                                             VeilingConfig.save();
+                                            AuctionState.recalc();
                                             AuctionState.msg(Text.literal("Minimum set to ").formatted(Formatting.GRAY)
                                                     .append(Text.literal(v <= 0 ? "none" : MoneyUtil.format(v)).formatted(Formatting.GOLD)));
                                             return 1;
@@ -86,11 +106,22 @@ public class DonutVeilingClient implements ClientModInitializer {
     private static void onTick(MinecraftClient client) {
         if (openMenuNextTick) {
             openMenuNextTick = false;
-            client.setScreen(new VeilingMenuScreen(null));
+            client.setScreen(new AuctionScreen(null));
         }
 
-        boolean down = client.getWindow() != null
-                && GLFW.glfwGetKey(client.getWindow().getHandle(), VeilingConfig.INSTANCE.selectKey) == GLFW.GLFW_PRESS;
+        AuctionState.tick();
+        if (client.getWindow() == null) return;
+        long win = client.getWindow().getHandle();
+
+        // Right Shift opens/closes the menu
+        boolean menuDown = GLFW.glfwGetKey(win, VeilingConfig.INSTANCE.menuKey) == GLFW.GLFW_PRESS;
+        if (menuDown && !menuKeyWasDown) {
+            if (client.currentScreen == null) client.setScreen(new AuctionScreen(null));
+            else if (client.currentScreen instanceof AuctionScreen s && !(s.getFocused() instanceof TextFieldWidget)) s.close();
+        }
+        menuKeyWasDown = menuDown;
+
+        boolean down = GLFW.glfwGetKey(win, VeilingConfig.INSTANCE.selectKey) == GLFW.GLFW_PRESS;
 
         if (down && !keyWasDown && client.currentScreen instanceof HandledScreen<?> screen
                 && !(screen.getFocused() instanceof TextFieldWidget)) {

@@ -29,6 +29,15 @@ public class VeilingConfig {
     /** Hoogte van het zwevende item (0 = bovenkant scherm, 1 = onderkant). */
     public float height = 0.27f;
     public float itemScale = 3.5f;
+    /** Toets om het menu te openen (standaard Right Shift). */
+    public int menuKey = GLFW.GLFW_KEY_RIGHT_SHIFT;
+    /** Timer in seconden en de stream delay erna. */
+    public int timerSeconds = 120;
+    public int delaySeconds = 10;
+    /** Item echt in 3D tekenen (scherp, draait echt). Zet op false als het raar staat. */
+    public boolean render3D = true;
+    public float item3DScale = 1.0f;
+    public float item3DHeadY = 1.75f;
 
     /**
      * Chatberichten die een betaling betekenen. Gebruik de groepen (?<name>) en (?<amount>).
