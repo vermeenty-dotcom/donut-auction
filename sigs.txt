@@ -1,0 +1,522 @@
+=== net.minecraft.client.gui.DrawContext
+Compiled from "DrawContext.java"
+public class net.minecraft.client.gui.DrawContext {
+  private static final int BACKGROUND_MARGIN;
+  final net.minecraft.client.MinecraftClient client;
+  private final org.joml.Matrix3x2fStack matrices;
+  private final net.minecraft.client.gui.DrawContext$ScissorStack scissorStack;
+  private final net.minecraft.client.texture.SpriteHolder spriteHolder;
+  private final net.minecraft.client.texture.SpriteAtlasTexture spriteAtlasTexture;
+  final net.minecraft.client.gui.render.state.GuiRenderState state;
+  private net.minecraft.client.gui.cursor.Cursor cursor;
+  final int mouseX;
+  final int mouseY;
+  private java.lang.Runnable tooltipDrawer;
+  net.minecraft.text.Style hoverStyle;
+  net.minecraft.text.Style clickStyle;
+  private net.minecraft.client.gui.DrawContext(net.minecraft.client.MinecraftClient, org.joml.Matrix3x2fStack, net.minecraft.client.gui.render.state.GuiRenderState, int, int);
+  public net.minecraft.client.gui.DrawContext(net.minecraft.client.MinecraftClient, net.minecraft.client.gui.render.state.GuiRenderState, int, int);
+  public void setCursor(net.minecraft.client.gui.cursor.Cursor);
+  public void applyCursorTo(net.minecraft.client.util.Window);
+  public int getScaledWindowWidth();
+  public int getScaledWindowHeight();
+  public void createNewRootLayer();
+  public void applyBlur();
+  public org.joml.Matrix3x2fStack getMatrices();
+  public void drawHorizontalLine(int, int, int, int);
+  public void drawVerticalLine(int, int, int, int);
+  public void enableScissor(int, int, int, int);
+  public void disableScissor();
+  public boolean scissorContains(int, int);
+  public void fill(int, int, int, int, int);
+  public void fill(com.mojang.blaze3d.pipeline.RenderPipeline, int, int, int, int, int);
+  public void fillGradient(int, int, int, int, int, int);
+  public void fill(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.TextureSetup, int, int, int, int);
+  private void fill(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.TextureSetup, int, int, int, int, int, java.lang.Integer);
+  public void drawSelection(int, int, int, int, boolean);
+  public void drawCenteredTextWithShadow(net.minecraft.client.font.TextRenderer, java.lang.String, int, int, int);
+  public void drawCenteredTextWithShadow(net.minecraft.client.font.TextRenderer, net.minecraft.text.Text, int, int, int);
+  public void drawCenteredTextWithShadow(net.minecraft.client.font.TextRenderer, net.minecraft.text.OrderedText, int, int, int);
+  public void drawTextWithShadow(net.minecraft.client.font.TextRenderer, java.lang.String, int, int, int);
+  public void drawText(net.minecraft.client.font.TextRenderer, java.lang.String, int, int, int, boolean);
+  public void drawTextWithShadow(net.minecraft.client.font.TextRenderer, net.minecraft.text.OrderedText, int, int, int);
+  public void drawText(net.minecraft.client.font.TextRenderer, net.minecraft.text.OrderedText, int, int, int, boolean);
+  public void drawTextWithShadow(net.minecraft.client.font.TextRenderer, net.minecraft.text.Text, int, int, int);
+  public void drawText(net.minecraft.client.font.TextRenderer, net.minecraft.text.Text, int, int, int, boolean);
+  public void drawWrappedTextWithShadow(net.minecraft.client.font.TextRenderer, net.minecraft.text.StringVisitable, int, int, int, int);
+  public void drawWrappedText(net.minecraft.client.font.TextRenderer, net.minecraft.text.StringVisitable, int, int, int, int, boolean);
+  public void drawTextWithBackground(net.minecraft.client.font.TextRenderer, net.minecraft.text.Text, int, int, int, int);
+  public void drawStrokedRectangle(int, int, int, int, int);
+  public void drawGuiTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, int, int);
+  public void drawGuiTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, int, int, float);
+  private static net.minecraft.client.texture.Scaling getScaling(net.minecraft.client.texture.Sprite);
+  public void drawGuiTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, int, int, int);
+  public void drawGuiTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, int, int, int, int, int, int);
+  public void drawGuiTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, int, int, int, int, int, int, int);
+  public void drawSpriteStretched(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.Sprite, int, int, int, int);
+  public void drawSpriteStretched(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.Sprite, int, int, int, int, int);
+  private void drawSpriteRegion(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.Sprite, int, int, int, int, int, int, int, int, int);
+  private void drawSpriteNineSliced(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.Sprite, net.minecraft.client.texture.Scaling$NineSlice, int, int, int, int, int);
+  private void drawInnerSprite(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.Scaling$NineSlice, net.minecraft.client.texture.Sprite, int, int, int, int, int, int, int, int, int, int, int);
+  private void drawSpriteTiled(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.Sprite, int, int, int, int, int, int, int, int, int, int, int);
+  public void drawTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, float, float, int, int, int, int, int);
+  public void drawTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, float, float, int, int, int, int);
+  public void drawTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, float, float, int, int, int, int, int, int);
+  public void drawTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, float, float, int, int, int, int, int, int, int);
+  public void drawTexturedQuad(net.minecraft.util.Identifier, int, int, int, int, float, float, float, float);
+  private void drawTexturedQuad(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, int, int, float, float, float, float, int);
+  private void drawTexturedQuad(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.blaze3d.textures.GpuTextureView, net.minecraft.client.gl.GpuSampler, int, int, int, int, float, float, float, float, int);
+  private void drawTiledTexturedQuad(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.blaze3d.textures.GpuTextureView, net.minecraft.client.gl.GpuSampler, int, int, int, int, int, int, float, float, float, float, int);
+  public void drawItem(net.minecraft.item.ItemStack, int, int);
+  public void drawItem(net.minecraft.item.ItemStack, int, int, int);
+  public void drawItemWithoutEntity(net.minecraft.item.ItemStack, int, int);
+  public void drawItemWithoutEntity(net.minecraft.item.ItemStack, int, int, int);
+  public void drawItem(net.minecraft.entity.LivingEntity, net.minecraft.item.ItemStack, int, int, int);
+  private void drawItem(net.minecraft.entity.LivingEntity, net.minecraft.world.World, net.minecraft.item.ItemStack, int, int, int);
+  public void drawStackOverlay(net.minecraft.client.font.TextRenderer, net.minecraft.item.ItemStack, int, int);
+  public void drawStackOverlay(net.minecraft.client.font.TextRenderer, net.minecraft.item.ItemStack, int, int, java.lang.String);
+  public void drawTooltip(net.minecraft.text.Text, int, int);
+  public void drawTooltip(java.util.List<net.minecraft.text.OrderedText>, int, int);
+  public void drawItemTooltip(net.minecraft.client.font.TextRenderer, net.minecraft.item.ItemStack, int, int);
+  public void drawTooltip(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.text.Text>, java.util.Optional<net.minecraft.item.tooltip.TooltipData>, int, int);
+  public void drawTooltip(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.text.Text>, java.util.Optional<net.minecraft.item.tooltip.TooltipData>, int, int, net.minecraft.util.Identifier);
+  public void drawTooltip(net.minecraft.client.font.TextRenderer, net.minecraft.text.Text, int, int);
+  public void drawTooltip(net.minecraft.client.font.TextRenderer, net.minecraft.text.Text, int, int, net.minecraft.util.Identifier);
+  public void drawTooltip(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.text.Text>, int, int);
+  public void drawTooltip(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.text.Text>, int, int, net.minecraft.util.Identifier);
+  public void drawOrderedTooltip(net.minecraft.client.font.TextRenderer, java.util.List<? extends net.minecraft.text.OrderedText>, int, int);
+  public void drawOrderedTooltip(net.minecraft.client.font.TextRenderer, java.util.List<? extends net.minecraft.text.OrderedText>, int, int, net.minecraft.util.Identifier);
+  public void drawTooltip(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.text.OrderedText>, net.minecraft.client.gui.tooltip.TooltipPositioner, int, int, boolean);
+  private void drawTooltip(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.client.gui.tooltip.TooltipComponent>, int, int, net.minecraft.client.gui.tooltip.TooltipPositioner, net.minecraft.util.Identifier, boolean);
+  public void drawTooltipImmediately(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.client.gui.tooltip.TooltipComponent>, int, int, net.minecraft.client.gui.tooltip.TooltipPositioner, net.minecraft.util.Identifier);
+  public void drawDeferredElements();
+  private void drawItemBar(net.minecraft.item.ItemStack, int, int);
+  private void drawStackCount(net.minecraft.client.font.TextRenderer, net.minecraft.item.ItemStack, int, int, java.lang.String);
+  private void drawCooldownProgress(net.minecraft.item.ItemStack, int, int);
+  public void drawHoverEvent(net.minecraft.client.font.TextRenderer, net.minecraft.text.Style, int, int);
+  public void drawMap(net.minecraft.client.render.MapRenderState);
+  public void addEntity(net.minecraft.client.render.entity.state.EntityRenderState, float, org.joml.Vector3f, org.joml.Quaternionf, org.joml.Quaternionf, int, int, int, int);
+  public void addPlayerSkin(net.minecraft.client.render.entity.model.PlayerEntityModel, net.minecraft.util.Identifier, float, float, float, float, int, int, int, int);
+  public void addBookModel(net.minecraft.client.render.entity.model.BookModel, net.minecraft.util.Identifier, float, float, float, int, int, int, int);
+  public void addBannerResult(net.minecraft.client.render.block.entity.model.BannerFlagBlockModel, net.minecraft.util.DyeColor, net.minecraft.component.type.BannerPatternsComponent, int, int, int, int);
+  public void addSign(net.minecraft.client.model.Model$SinglePartModel, float, net.minecraft.block.WoodType, int, int, int, int);
+  public void addProfilerChart(java.util.List<net.minecraft.util.profiler.ProfilerTiming>, int, int, int, int);
+  public net.minecraft.client.texture.Sprite getSprite(net.minecraft.client.util.SpriteIdentifier);
+  public net.minecraft.client.font.DrawnTextConsumer getHoverListener(net.minecraft.client.gui.widget.ClickableWidget, net.minecraft.client.gui.DrawContext$HoverType);
+  public net.minecraft.client.font.DrawnTextConsumer getTextConsumer();
+  public net.minecraft.client.font.DrawnTextConsumer getTextConsumer(net.minecraft.client.gui.DrawContext$HoverType);
+  public net.minecraft.client.font.DrawnTextConsumer getTextConsumer(net.minecraft.client.gui.DrawContext$HoverType, java.util.function.Consumer<net.minecraft.text.Style>);
+  private net.minecraft.client.font.DrawnTextConsumer$Transformation getTransformationForCurrentState(float);
+  private void method_71277(net.minecraft.client.font.TextRenderer, java.util.List, int, int, net.minecraft.client.gui.tooltip.TooltipPositioner, net.minecraft.util.Identifier);
+  private static void method_71275(java.util.List, net.minecraft.item.tooltip.TooltipData);
+  private static java.lang.String method_57708(net.minecraft.item.ItemStack) throws java.lang.Exception;
+  private static java.lang.String method_51449(net.minecraft.item.ItemStack) throws java.lang.Exception;
+  private static java.lang.String method_51451(net.minecraft.item.ItemStack) throws java.lang.Exception;
+}
+=== net.minecraft.client.gui.render.state.GuiRenderState
+Compiled from "GuiRenderState.java"
+public class net.minecraft.client.gui.render.state.GuiRenderState {
+  private static final int field_60454;
+  private final java.util.List<net.minecraft.client.gui.render.state.GuiRenderState$Layer> rootLayers;
+  private int blurLayer;
+  private net.minecraft.client.gui.render.state.GuiRenderState$Layer currentLayer;
+  private final java.util.Set<java.lang.Object> itemModelKeys;
+  private net.minecraft.client.gui.ScreenRect currentLayerBounds;
+  public net.minecraft.client.gui.render.state.GuiRenderState();
+  public void createNewRootLayer();
+  public void applyBlur();
+  public void goUpLayer();
+  public void addItem(net.minecraft.client.gui.render.state.ItemGuiElementRenderState);
+  public void addText(net.minecraft.client.gui.render.state.TextGuiElementRenderState);
+  public void addSpecialElement(net.minecraft.client.gui.render.state.special.SpecialGuiElementRenderState);
+  public void addSimpleElement(net.minecraft.client.gui.render.state.SimpleGuiElementRenderState);
+  private void onElementAdded(net.minecraft.client.gui.ScreenRect);
+  private boolean findAndGoToLayerToAdd(net.minecraft.client.gui.render.state.GuiElementRenderState);
+  private void findAndGoToLayerIntersecting(net.minecraft.client.gui.ScreenRect);
+  private boolean anyIntersect(net.minecraft.client.gui.ScreenRect, java.util.List<? extends net.minecraft.client.gui.render.state.GuiElementRenderState>);
+  public void addSimpleElementToCurrentLayer(net.minecraft.client.gui.render.state.TexturedQuadGuiElementRenderState);
+  public void addPreparedTextElement(net.minecraft.client.gui.render.state.SimpleGuiElementRenderState);
+  public java.util.Set<java.lang.Object> getItemModelKeys();
+  public void forEachSimpleElement(java.util.function.Consumer<net.minecraft.client.gui.render.state.SimpleGuiElementRenderState>, net.minecraft.client.gui.render.state.GuiRenderState$LayerFilter);
+  public void forEachItemElement(java.util.function.Consumer<net.minecraft.client.gui.render.state.ItemGuiElementRenderState>);
+  public void forEachTextElement(java.util.function.Consumer<net.minecraft.client.gui.render.state.TextGuiElementRenderState>);
+  public void forEachSpecialElement(java.util.function.Consumer<net.minecraft.client.gui.render.state.special.SpecialGuiElementRenderState>);
+  public void sortSimpleElements(java.util.Comparator<net.minecraft.client.gui.render.state.SimpleGuiElementRenderState>);
+  private void forEachLayer(java.util.function.Consumer<net.minecraft.client.gui.render.state.GuiRenderState$Layer>, net.minecraft.client.gui.render.state.GuiRenderState$LayerFilter);
+  private void traverseLayers(net.minecraft.client.gui.render.state.GuiRenderState$Layer, java.util.function.Consumer<net.minecraft.client.gui.render.state.GuiRenderState$Layer>);
+  public void clear();
+  private static void method_71063(java.util.Comparator, net.minecraft.client.gui.render.state.GuiRenderState$Layer);
+  private void method_71065(java.util.function.Consumer, net.minecraft.client.gui.render.state.GuiRenderState$Layer);
+  private void method_71069(java.util.function.Consumer, net.minecraft.client.gui.render.state.GuiRenderState$Layer);
+  private void method_71072(java.util.function.Consumer, net.minecraft.client.gui.render.state.GuiRenderState$Layer);
+  private static void method_71066(java.util.function.Consumer, net.minecraft.client.gui.render.state.GuiRenderState$Layer);
+}
+=== net.minecraft.client.gui.render.state.GuiElementRenderState
+Compiled from "GuiElementRenderState.java"
+public interface net.minecraft.client.gui.render.state.GuiElementRenderState {
+  public abstract net.minecraft.client.gui.ScreenRect bounds();
+}
+=== net.minecraft.client.render.DiffuseLighting
+Compiled from "DiffuseLighting.java"
+public class net.minecraft.client.render.DiffuseLighting implements java.lang.AutoCloseable {
+  private static final org.joml.Vector3f DEFAULT_DIFFUSION_LIGHT_0;
+  private static final org.joml.Vector3f DEFAULT_DIFFUSION_LIGHT_1;
+  private static final org.joml.Vector3f DARKENED_DIFFUSION_LIGHT_0;
+  private static final org.joml.Vector3f DARKENED_DIFFUSION_LIGHT_1;
+  private static final org.joml.Vector3f INVENTORY_DIFFUSION_LIGHT_0;
+  private static final org.joml.Vector3f INVENTORY_DIFFUSION_LIGHT_1;
+  public static final int UBO_SIZE;
+  private final com.mojang.blaze3d.buffers.GpuBuffer buffer;
+  private final long roundedUboSize;
+  public net.minecraft.client.render.DiffuseLighting();
+  public void updateLevelBuffer(net.minecraft.world.dimension.DimensionType$CardinalLightType);
+  private void updateBuffer(net.minecraft.client.render.DiffuseLighting$Type, org.joml.Vector3f, org.joml.Vector3f);
+  public void setShaderLights(net.minecraft.client.render.DiffuseLighting$Type);
+  public void close();
+  private static java.lang.String method_71033();
+  static {};
+}
+=== net.minecraft.client.render.DiffuseLighting$Type
+Compiled from "DiffuseLighting.java"
+public final class net.minecraft.client.render.DiffuseLighting$Type extends java.lang.Enum<net.minecraft.client.render.DiffuseLighting$Type> {
+  public static final net.minecraft.client.render.DiffuseLighting$Type LEVEL;
+  public static final net.minecraft.client.render.DiffuseLighting$Type ITEMS_FLAT;
+  public static final net.minecraft.client.render.DiffuseLighting$Type ITEMS_3D;
+  public static final net.minecraft.client.render.DiffuseLighting$Type ENTITY_IN_UI;
+  public static final net.minecraft.client.render.DiffuseLighting$Type PLAYER_SKIN;
+  private static final net.minecraft.client.render.DiffuseLighting$Type[] field_60030;
+  public static net.minecraft.client.render.DiffuseLighting$Type[] values();
+  public static net.minecraft.client.render.DiffuseLighting$Type valueOf(java.lang.String);
+  private net.minecraft.client.render.DiffuseLighting$Type();
+  private static net.minecraft.client.render.DiffuseLighting$Type[] method_71037();
+  static {};
+}
+=== net.minecraft.client.gui.render.state.ItemGuiElementRenderState
+Compiled from "ItemGuiElementRenderState.java"
+public final class net.minecraft.client.gui.render.state.ItemGuiElementRenderState implements net.minecraft.client.gui.render.state.GuiElementRenderState {
+  private final java.lang.String name;
+  private final org.joml.Matrix3x2f pose;
+  private final net.minecraft.client.render.item.KeyedItemRenderState state;
+  private final int x;
+  private final int y;
+  private final net.minecraft.client.gui.ScreenRect scissorArea;
+  private final net.minecraft.client.gui.ScreenRect oversizedBounds;
+  private final net.minecraft.client.gui.ScreenRect bounds;
+  public net.minecraft.client.gui.render.state.ItemGuiElementRenderState(java.lang.String, org.joml.Matrix3x2f, net.minecraft.client.render.item.KeyedItemRenderState, int, int, net.minecraft.client.gui.ScreenRect);
+  private net.minecraft.client.gui.ScreenRect createOversizedBounds();
+  private net.minecraft.client.gui.ScreenRect createBounds(net.minecraft.client.gui.ScreenRect);
+  public java.lang.String name();
+  public org.joml.Matrix3x2f pose();
+  public net.minecraft.client.render.item.KeyedItemRenderState state();
+  public int x();
+  public int y();
+  public net.minecraft.client.gui.ScreenRect scissorArea();
+  public net.minecraft.client.gui.ScreenRect oversizedBounds();
+  public net.minecraft.client.gui.ScreenRect bounds();
+}
+=== net.minecraft.client.render.LightmapTextureManager
+Compiled from "LightmapTextureManager.java"
+public class net.minecraft.client.render.LightmapTextureManager implements java.lang.AutoCloseable {
+  public static final int MAX_LIGHT_COORDINATE;
+  public static final int MAX_SKY_LIGHT_COORDINATE;
+  public static final int MAX_BLOCK_LIGHT_COORDINATE;
+  private static final int field_53098;
+  private static final int UBO_SIZE;
+  private final com.mojang.blaze3d.textures.GpuTexture glTexture;
+  private final com.mojang.blaze3d.textures.GpuTextureView glTextureView;
+  private boolean dirty;
+  private float flickerIntensity;
+  private final net.minecraft.client.render.GameRenderer renderer;
+  private final net.minecraft.client.MinecraftClient client;
+  private final net.minecraft.client.gl.MappableRingBuffer buffer;
+  private final net.minecraft.util.math.random.Random field_64675;
+  public net.minecraft.client.render.LightmapTextureManager(net.minecraft.client.render.GameRenderer, net.minecraft.client.MinecraftClient);
+  public com.mojang.blaze3d.textures.GpuTextureView getGlTextureView();
+  public void close();
+  public void tick();
+  private float getDarkness(net.minecraft.entity.LivingEntity, float, float);
+  public void update(float);
+  public static float getBrightness(net.minecraft.world.dimension.DimensionType, int);
+  public static float getBrightness(float, int);
+  public static int pack(int, int);
+  public static int getBlockLightCoordinates(int);
+  public static int getSkyLightCoordinates(int);
+  public static int applyEmission(int, int);
+  private static java.lang.String method_71310();
+  private static java.lang.String method_71311();
+  static {};
+}
+=== net.minecraft.client.render.OverlayTexture
+Compiled from "OverlayTexture.java"
+public class net.minecraft.client.render.OverlayTexture implements java.lang.AutoCloseable {
+  private static final int field_32956;
+  public static final int field_32953;
+  public static final int field_32954;
+  public static final int field_32955;
+  public static final int DEFAULT_UV;
+  private final net.minecraft.client.texture.NativeImageBackedTexture texture;
+  public net.minecraft.client.render.OverlayTexture();
+  public void close();
+  public static int getU(float);
+  public static int getV(boolean);
+  public static int packUv(int, int);
+  public static int getUv(float, boolean);
+  public com.mojang.blaze3d.textures.GpuTextureView getTextureView();
+  static {};
+}
+=== net.minecraft.client.gui.ScreenRect
+Compiled from "ScreenRect.java"
+public final class net.minecraft.client.gui.ScreenRect extends java.lang.Record {
+  private final net.minecraft.client.gui.ScreenPos position;
+  private final int width;
+  private final int height;
+  private static final net.minecraft.client.gui.ScreenRect EMPTY;
+  public net.minecraft.client.gui.ScreenRect(int, int, int, int);
+  public net.minecraft.client.gui.ScreenRect(net.minecraft.client.gui.ScreenPos, int, int);
+  public static net.minecraft.client.gui.ScreenRect empty();
+  public static net.minecraft.client.gui.ScreenRect of(net.minecraft.client.gui.navigation.NavigationAxis, int, int, int, int);
+  public net.minecraft.client.gui.ScreenRect add(net.minecraft.client.gui.navigation.NavigationDirection);
+  public int getLength(net.minecraft.client.gui.navigation.NavigationAxis);
+  public int getBoundingCoordinate(net.minecraft.client.gui.navigation.NavigationDirection);
+  public net.minecraft.client.gui.ScreenRect getBorder(net.minecraft.client.gui.navigation.NavigationDirection);
+  public boolean overlaps(net.minecraft.client.gui.ScreenRect);
+  public boolean overlaps(net.minecraft.client.gui.ScreenRect, net.minecraft.client.gui.navigation.NavigationAxis);
+  public int getCenter(net.minecraft.client.gui.navigation.NavigationAxis);
+  public net.minecraft.client.gui.ScreenRect intersection(net.minecraft.client.gui.ScreenRect);
+  public boolean intersects(net.minecraft.client.gui.ScreenRect);
+  public boolean contains(net.minecraft.client.gui.ScreenRect);
+  public int getTop();
+  public int getBottom();
+  public int getLeft();
+  public int getRight();
+  public boolean contains(int, int);
+  public net.minecraft.client.gui.ScreenRect transform(org.joml.Matrix3x2fc);
+  public net.minecraft.client.gui.ScreenRect transformEachVertex(org.joml.Matrix3x2fc);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.client.gui.ScreenPos position();
+  public int width();
+  public int height();
+  static {};
+}
+net/minecraft/client/render/item/
+net/minecraft/client/render/item/HeldItemRenderer$HandRenderType.class
+net/minecraft/client/render/item/HeldItemRenderer$1.class
+net/minecraft/client/render/command/
+net/minecraft/client/render/command/ModelCommandRenderer$CrumblingOverlayCommand.class
+net/minecraft/client/render/command/ModelCommandRenderer$Commands.class
+net/minecraft/client/gui/render/
+net/minecraft/client/gui/render/GuiRenderer$RenderedItem.class
+net/minecraft/client/gui/render/GuiRenderer$Draw.class
+net/minecraft/client/gui/render/GuiRenderer$Preparation.class
+net/minecraft/client/render/item/model/
+net/minecraft/client/render/item/model/special/
+net/minecraft/client/render/item/model/special/PlayerHeadModelRenderer$Unbaked.class
+net/minecraft/client/gui/render/GuiRenderer$1.class
+net/minecraft/client/render/item/property/
+net/minecraft/client/render/item/property/numeric/
+net/minecraft/client/render/item/property/numeric/CompassState$Target.class
+net/minecraft/client/item/
+net/minecraft/client/item/ItemAssetsLoader$Definition.class
+net/minecraft/client/item/ItemAssetsLoader$Result.class
+net/minecraft/client/render/command/LabelCommandRenderer$Commands.class
+net/minecraft/client/render/item/model/special/ShulkerBoxModelRenderer$Unbaked.class
+net/minecraft/client/render/command/ModelPartCommandRenderer$Commands.class
+net/minecraft/client/render/item/ItemRenderState$Glint.class
+net/minecraft/client/render/item/ItemRenderState$LayerRenderState.class
+net/minecraft/client/render/item/property/numeric/TimeProperty$Source$1.class
+net/minecraft/client/render/item/property/numeric/TimeProperty$Source$3.class
+net/minecraft/client/render/item/property/numeric/TimeProperty$Source$2.class
+net/minecraft/client/render/item/model/special/ShieldModelRenderer$Unbaked.class
+net/minecraft/client/render/item/tint/
+net/minecraft/client/render/item/tint/ConstantTintSource.class
+net/minecraft/client/render/item/tint/DyeTintSource.class
+net/minecraft/client/render/item/tint/CustomModelDataTintSource.class
+net/minecraft/client/render/item/tint/GrassTintSource.class
+net/minecraft/client/render/item/tint/TintSource.class
+net/minecraft/client/render/item/tint/FireworkTintSource.class
+net/minecraft/client/render/item/tint/TintSourceTypes.class
+net/minecraft/client/render/item/tint/PotionTintSource.class
+net/minecraft/client/render/item/tint/MapColorTintSource.class
+net/minecraft/client/render/item/tint/TeamTintSource.class
+net/minecraft/client/gui/render/BookModelGuiElementRenderer.class
+net/minecraft/client/gui/render/BannerResultGuiElementRenderer.class
+net/minecraft/client/gui/render/ProfilerChartGuiElementRenderer.class
+net/minecraft/client/gui/render/EntityGuiElementRenderer.class
+net/minecraft/client/gui/render/PlayerSkinGuiElementRenderer.class
+net/minecraft/client/gui/render/SignGuiElementRenderer.class
+net/minecraft/client/gui/render/OversizedItemGuiElementRenderer.class
+net/minecraft/client/gui/render/SpecialGuiElementRenderer.class
+net/minecraft/client/gui/render/state/
+net/minecraft/client/gui/render/state/ColoredQuadGuiElementRenderState.class
+net/minecraft/client/gui/render/state/TexturedQuadGuiElementRenderState.class
+net/minecraft/client/gui/render/state/SimpleGuiElementRenderState.class
+net/minecraft/client/gui/render/state/GlyphGuiElementRenderState.class
+net/minecraft/client/gui/render/state/ItemGuiElementRenderState.class
+net/minecraft/client/gui/render/state/GuiElementRenderState.class
+net/minecraft/client/gui/render/state/TextGuiElementRenderState.class
+net/minecraft/client/gui/render/state/GuiRenderState.class
+net/minecraft/client/gui/render/GuiRenderer.class
+net/minecraft/client/gui/render/state/special/
+net/minecraft/client/gui/render/state/special/BannerResultGuiElementRenderState.class
+net/minecraft/client/gui/render/state/special/ProfilerChartGuiElementRenderState.class
+net/minecraft/client/gui/render/state/special/EntityGuiElementRenderState.class
+net/minecraft/client/gui/render/state/special/PlayerSkinGuiElementRenderState.class
+net/minecraft/client/gui/render/state/special/BookModelGuiElementRenderState.class
+net/minecraft/client/gui/render/state/special/SignGuiElementRenderState.class
+net/minecraft/client/gui/render/state/special/SpecialGuiElementRenderState.class
+net/minecraft/client/gui/render/state/special/OversizedItemGuiElementRenderState.class
+net/minecraft/client/gui/render/state/TiledTexturedQuadGuiElementRenderState.class
+net/minecraft/client/render/item/model/SelectItemModel$SwitchCase.class
+net/minecraft/client/render/item/model/SelectItemModel$Unbaked.class
+net/minecraft/client/render/item/model/SelectItemModel$UnbakedSwitch.class
+net/minecraft/client/render/item/model/SelectItemModel$ModelSelector.class
+net/minecraft/client/render/item/property/numeric/NeedleAngleState$Angler.class
+net/minecraft/client/render/item/property/numeric/NeedleAngleState$2.class
+net/minecraft/client/render/item/property/numeric/NeedleAngleState$1.class
+net/minecraft/client/render/item/model/special/BannerModelRenderer$Unbaked.class
+net/minecraft/client/render/item/model/special/SpecialModelRenderer$Unbaked.class
+net/minecraft/client/render/item/model/special/SpecialModelRenderer$BakeContext.class
+net/minecraft/client/render/item/HeldItemRenderer.class
+net/minecraft/client/render/command/RenderCommandQueue.class
+net/minecraft/client/render/command/OrderedRenderCommandQueue.class
+net/minecraft/client/render/command/BatchingRenderCommandQueue.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl.class
+net/minecraft/client/render/item/ItemRenderer.class
+net/minecraft/client/render/command/LayeredCustomCommandRenderer$VerticesCache.class
+net/minecraft/client/render/item/model/RangeDispatchItemModel$Entry.class
+net/minecraft/client/render/item/model/RangeDispatchItemModel$Unbaked.class
+net/minecraft/client/render/command/FallingBlockCommandRenderer.class
+net/minecraft/client/render/command/RenderDispatcher.class
+net/minecraft/client/render/command/CustomCommandRenderer.class
+net/minecraft/client/render/command/ItemCommandRenderer.class
+net/minecraft/client/render/command/FireCommandRenderer.class
+net/minecraft/client/render/command/LeashCommandRenderer.class
+net/minecraft/client/render/command/ModelCommandRenderer.class
+net/minecraft/client/render/command/LabelCommandRenderer.class
+net/minecraft/client/render/command/ModelPartCommandRenderer.class
+net/minecraft/client/render/command/ShadowPiecesCommandRenderer.class
+net/minecraft/client/render/command/TextCommandRenderer.class
+net/minecraft/client/render/command/LayeredCustomCommandRenderer.class
+net/minecraft/client/item/ItemAsset.class
+net/minecraft/client/render/item/model/BundleSelectedItemModel.class
+net/minecraft/client/render/item/model/ConditionItemModel.class
+net/minecraft/client/render/item/model/CompositeItemModel.class
+net/minecraft/client/render/item/model/ItemModel.class
+net/minecraft/client/render/item/model/EmptyItemModel.class
+net/minecraft/client/render/item/model/ItemModelTypes.class
+net/minecraft/client/item/ItemModelManager.class
+net/minecraft/client/render/item/model/MissingItemModel.class
+net/minecraft/client/render/item/model/RangeDispatchItemModel.class
+net/minecraft/client/render/item/ItemRenderState.class
+net/minecraft/client/render/item/model/SpecialItemModel.class
+net/minecraft/client/render/item/model/SelectItemModel.class
+net/minecraft/client/render/item/KeyedItemRenderState.class
+net/minecraft/client/render/item/property/bool/
+net/minecraft/client/render/item/property/bool/BundleHasSelectedItemProperty.class
+net/minecraft/client/render/item/property/bool/BrokenProperty.class
+net/minecraft/client/render/item/property/bool/ComponentBooleanProperty.class
+net/minecraft/client/render/item/property/bool/BooleanProperties.class
+net/minecraft/client/render/item/property/bool/CustomModelDataFlagProperty.class
+net/minecraft/client/render/item/property/bool/BooleanProperty.class
+net/minecraft/client/render/item/model/special/HeadModelRenderer$Unbaked.class
+net/minecraft/client/render/item/property/bool/DamagedProperty.class
+net/minecraft/client/render/item/property/bool/FishingRodCastProperty.class
+net/minecraft/client/render/item/property/bool/ExtendedViewProperty.class
+net/minecraft/client/render/item/property/bool/CarriedProperty.class
+net/minecraft/client/render/item/property/bool/SelectedProperty.class
+net/minecraft/client/render/item/property/bool/HasComponentProperty.class
+net/minecraft/client/render/item/property/bool/ViewEntityProperty.class
+net/minecraft/client/render/item/property/bool/KeybindDownProperty.class
+net/minecraft/client/render/item/property/bool/UsingItemProperty.class
+net/minecraft/client/render/item/property/PropertyTester.class
+net/minecraft/client/render/item/property/numeric/BundleFullnessProperty.class
+net/minecraft/client/render/item/property/numeric/CompassProperty.class
+net/minecraft/client/render/item/property/numeric/CooldownProperty.class
+net/minecraft/client/render/item/property/numeric/CrossbowPullProperty.class
+net/minecraft/client/render/item/property/numeric/CompassState.class
+net/minecraft/client/render/item/property/numeric/CountProperty.class
+net/minecraft/client/render/item/property/numeric/CustomModelDataFloatProperty.class
+net/minecraft/client/render/item/property/numeric/NumericProperties.class
+net/minecraft/client/render/item/property/numeric/NeedleAngleState.class
+net/minecraft/client/render/item/property/numeric/NumericProperty.class
+net/minecraft/client/render/item/property/numeric/TimeProperty.class
+net/minecraft/client/render/item/property/numeric/UseDurationProperty.class
+net/minecraft/client/render/item/property/numeric/UseCycleProperty.class
+net/minecraft/client/render/item/property/select/
+net/minecraft/client/render/item/property/select/ChargeTypeProperty.class
+net/minecraft/client/render/item/property/select/ContextDimensionProperty.class
+net/minecraft/client/render/item/property/numeric/DamageProperty.class
+net/minecraft/client/render/item/property/select/CustomModelDataStringProperty.class
+net/minecraft/client/render/item/property/select/ComponentSelectProperty.class
+net/minecraft/client/render/item/property/select/ContextEntityTypeProperty.class
+net/minecraft/client/render/item/property/select/DisplayContextProperty.class
+net/minecraft/client/render/item/property/select/ItemBlockStateProperty.class
+net/minecraft/client/render/item/property/select/SelectProperty.class
+net/minecraft/client/render/item/property/select/MainHandProperty.class
+net/minecraft/client/render/item/property/select/SelectProperties.class
+net/minecraft/client/render/item/property/select/TrimMaterialProperty.class
+net/minecraft/client/render/item/property/select/LocalTimeProperty.class
+net/minecraft/client/render/item/model/special/BedModelRenderer.class
+net/minecraft/client/render/item/model/special/BannerModelRenderer.class
+net/minecraft/client/render/item/model/special/ConduitModelRenderer.class
+net/minecraft/client/render/item/model/special/ChestModelRenderer.class
+net/minecraft/client/render/item/model/special/CopperGolemStatueModelRenderer.class
+net/minecraft/client/render/item/model/special/HangingSignModelRenderer.class
+net/minecraft/client/render/item/model/special/DecoratedPotModelRenderer.class
+net/minecraft/client/render/item/model/special/SimpleSpecialModelRenderer.class
+net/minecraft/client/render/item/model/BasicItemModel.class
+net/minecraft/client/render/item/model/special/ShulkerBoxModelRenderer.class
+net/minecraft/client/render/item/model/special/SpecialModelRenderer.class
+net/minecraft/client/render/item/model/special/HeadModelRenderer.class
+net/minecraft/client/render/item/model/special/SignModelRenderer.class
+net/minecraft/client/render/item/model/special/ShieldModelRenderer.class
+net/minecraft/client/render/item/model/special/TridentModelRenderer.class
+net/minecraft/client/render/item/model/special/PlayerHeadModelRenderer.class
+net/minecraft/client/render/item/model/special/SpecialModelTypes.class
+net/minecraft/client/item/ItemAssetsLoader.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$ShadowPiecesCommand.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$MovingBlockCommand.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$ModelCommand.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$LeashCommand.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$FireCommand.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$LabelCommand.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$ItemCommand.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$BlockCommand.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$CustomCommand.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$BlockStateModelCommand.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$ModelPartCommand.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$TextCommand.class
+net/minecraft/client/render/command/OrderedRenderCommandQueueImpl$BlendedModelCommand.class
+net/minecraft/client/render/item/model/special/ChestModelRenderer$Unbaked.class
+net/minecraft/client/render/item/model/special/SignModelRenderer$Unbaked.class
+net/minecraft/client/render/command/OrderedRenderCommandQueue$Custom.class
+net/minecraft/client/render/command/OrderedRenderCommandQueue$LayeredCustom.class
+net/minecraft/client/render/item/model/SpecialItemModel$Unbaked.class
+net/minecraft/client/render/item/model/special/BedModelRenderer$Unbaked.class
+net/minecraft/client/gui/render/state/GuiRenderState$Layer.class
+net/minecraft/client/gui/render/state/GuiRenderState$LayerFilter.class
+net/minecraft/client/render/item/model/BasicItemModel$Unbaked.class
+net/minecraft/client/render/item/model/special/ConduitModelRenderer$Unbaked.class
+net/minecraft/client/render/item/model/special/TridentModelRenderer$Unbaked.class
+net/minecraft/client/render/item/model/special/SpecialModelRenderer$BakeContext$Simple.class
+net/minecraft/client/render/item/property/numeric/CompassState$Target$4.class
+net/minecraft/client/render/item/property/numeric/CompassState$Target$3.class
+net/minecraft/client/render/item/property/numeric/CompassState$Target$2.class
+net/minecraft/client/render/item/property/numeric/CompassState$Target$1.class
+net/minecraft/client/render/item/property/numeric/TimeProperty$Source.class
+net/minecraft/client/render/item/property/select/LocalTimeProperty$Data.class
+net/minecraft/client/render/item/property/select/SelectProperty$Type.class
+net/minecraft/client/item/ItemAsset$Properties.class
+net/minecraft/client/render/item/model/BundleSelectedItemModel$Unbaked.class
+net/minecraft/client/render/item/model/ConditionItemModel$Unbaked.class
+net/minecraft/client/render/item/model/CompositeItemModel$Unbaked.class
+net/minecraft/client/render/command/CustomCommandRenderer$Commands.class
+net/minecraft/client/render/item/model/ItemModel$BakeContext.class
+net/minecraft/client/render/item/model/ItemModel$Unbaked.class
+net/minecraft/client/render/item/model/special/DecoratedPotModelRenderer$Unbaked.class
+net/minecraft/client/render/item/model/special/HangingSignModelRenderer$Unbaked.class
+net/minecraft/client/render/item/model/EmptyItemModel$Unbaked.class
+net/minecraft/client/render/item/model/special/CopperGolemStatueModelRenderer$Unbaked.class
+net/minecraft/client/render/item/model/special/CopperGolemStatueModelRenderer$1.class
