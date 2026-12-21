@@ -19,11 +19,20 @@ jobs:
         with:
           name: donut-auction-jar
           path: build/libs/donut-veiling-*.jar
+      - name: API signatures (names only)
+        if: always()
+        shell: bash
+        run: |
+          YJ=$(find ~/.gradle .gradle -name "minecraft-merged-1.21.11-net.fabricmc.yarn*.jar" 2>/dev/null | grep -v sources | head -1)
+          for c in net.minecraft.client.gui.render.SpecialGuiElementRenderer net.minecraft.client.gui.render.OversizedItemGuiElementRenderer net.minecraft.client.gui.render.state.special.SpecialGuiElementRenderState net.minecraft.client.gui.render.state.special.OversizedItemGuiElementRenderState net.minecraft.client.render.item.ItemRenderState net.minecraft.client.item.ItemModelManager net.minecraft.client.render.command.OrderedRenderCommandQueue net.minecraft.client.render.command.RenderDispatcher net.minecraft.client.render.GameRenderer; do
+            echo "=== $c" >> /tmp/sigs.txt; javap -p -cp "$YJ" "$c" >> /tmp/sigs.txt 2>&1
+          done
+          unzip -l "$YJ" | awk '{print $4}' | grep -iE "gui/render|render/command|render/item/|client/item/" >> /tmp/sigs.txt
       - name: Publish result to 'jar' branch
         if: always()
         shell: bash
         run: |
-          mkdir -p /tmp/out && cp build.log /tmp/out/ 2>/dev/null || true
+          mkdir -p /tmp/out && cp build.log /tmp/sigs.txt /tmp/out/ 2>/dev/null || true
           cp build/libs/*.jar /tmp/out/ 2>/dev/null || true
           rm -f /tmp/out/*-sources.jar
           cd /tmp/out && git init -q -b jar && git add -A
