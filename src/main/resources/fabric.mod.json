@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "donutveiling",
+  "version": "${version}",
+  "name": "Donut Auction",
+  "description": "Run your own auction on DonutSMP: floating item, live bids via /pay, sound and spin when outbid, and a minimum price.",
+  "authors": ["paltry_"],
+  "license": "MIT",
+  "icon": "assets/donutveiling/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["nl.donutveiling.DonutVeilingClient"] },
+  "mixins": ["donutveiling.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
