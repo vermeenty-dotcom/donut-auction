@@ -25,6 +25,12 @@ public class SpinItemRenderer extends SpecialGuiElementRenderer<SpinItemState> {
         return "donutauction_spin_item";
     }
 
+    /** Put the item in the middle of its box (default is the bottom, made for entities). */
+    @Override
+    protected float getYOffset(int height, int windowScaleFactor) {
+        return height / 2f;
+    }
+
     @Override
     protected void render(SpinItemState s, MatrixStack matrices) {
         MinecraftClient mc = MinecraftClient.getInstance();
