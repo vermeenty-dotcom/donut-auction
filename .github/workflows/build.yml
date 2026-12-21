@@ -24,7 +24,7 @@ jobs:
         shell: bash
         run: |
           YJ=$(find ~/.gradle .gradle -name "minecraft-merged-1.21.11-net.fabricmc.yarn*.jar" 2>/dev/null | grep -v sources | head -1)
-          for c in net.minecraft.client.gui.render.SpecialGuiElementRenderer net.minecraft.client.gui.render.OversizedItemGuiElementRenderer net.minecraft.client.gui.render.state.special.SpecialGuiElementRenderState net.minecraft.client.gui.render.state.special.OversizedItemGuiElementRenderState net.minecraft.client.render.item.ItemRenderState net.minecraft.client.item.ItemModelManager net.minecraft.client.render.command.OrderedRenderCommandQueue net.minecraft.client.render.command.RenderDispatcher net.minecraft.client.render.GameRenderer; do
+          for c in net.minecraft.client.gui.DrawContext net.minecraft.client.gui.render.state.GuiRenderState net.minecraft.client.gui.render.state.GuiElementRenderState net.minecraft.client.render.DiffuseLighting net.minecraft.client.render.DiffuseLighting\$Type net.minecraft.client.gui.render.state.ItemGuiElementRenderState net.minecraft.client.render.LightmapTextureManager net.minecraft.client.render.OverlayTexture net.minecraft.client.gui.ScreenRect; do
             echo "=== $c" >> /tmp/sigs.txt; javap -p -cp "$YJ" "$c" >> /tmp/sigs.txt 2>&1
           done
           unzip -l "$YJ" | awk '{print $4}' | grep -iE "gui/render|render/command|render/item/|client/item/" >> /tmp/sigs.txt
