@@ -55,7 +55,7 @@ public final class Item3D {
                     int pxPerBlock = (int) (size / 0.62f * VeilingConfig.INSTANCE.item3DScale);
                     Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI).rotateX(tilt).rotateY((float) Math.PI + yaw);
                     Vector3f tr = new Vector3f(0, VeilingConfig.INSTANCE.item3DHeadY, 0);
-                    InventoryScreen.drawEntity(ctx, cx - half, cy - half, cx + half, cy + half, pxPerBlock, tr, rot, null, e);
+                    InventoryScreen.drawEntity(ctx, cx - half, cy - half, cx + half, cy + half, pxPerBlock, tr, rot, e);
                     return;
                 }
             } catch (Throwable t) {
