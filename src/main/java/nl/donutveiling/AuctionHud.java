@@ -95,7 +95,7 @@ public final class AuctionHud {
         int ty = py + 5;
         if (AuctionState.topBidder == null) {
             ctx.drawCenteredTextWithShadow(tr, Text.literal("No bids yet").formatted(Formatting.GRAY), cx, ty + 2, 0xFFFFFFFF);
-            ctx.drawCenteredTextWithShadow(tr, Text.literal("/pay " + mc.player.getName().getString() + " <amount>").formatted(Formatting.DARK_GRAY), cx, ty + 13, 0xFFFFFFFF);
+            Ui.wavyRainbow(ctx, tr, "/pay " + mc.player.getName().getString() + " <amount>", cx, ty + 14, 1f);
         } else {
             m.pushMatrix();
             m.translate(cx, ty);

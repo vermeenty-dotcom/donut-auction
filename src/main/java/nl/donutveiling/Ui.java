@@ -90,6 +90,31 @@ public final class Ui {
         }
     }
 
+    /** Thinner, smoother font than the normal blocky Minecraft one. */
+    public static final net.minecraft.util.Identifier SMOOTH_FONT = net.minecraft.util.Identifier.of("minecraft", "uniform");
+
+    public static Text smooth(String s) {
+        return Text.literal(s).styled(st -> st.withFont(new net.minecraft.text.StyleSpriteSource.Font(SMOOTH_FONT)));
+    }
+
+    /** Rainbow text whose letters gently wave up and down, centred on cx. */
+    public static void wavyRainbow(DrawContext ctx, TextRenderer tr, String s, int cx, int y, float alphaF) {
+        int total = tr.getWidth(smooth(s));
+        float x = cx - total / 2f;
+        float t = time();
+        org.joml.Matrix3x2fStack m = ctx.getMatrices();
+        for (int i = 0; i < s.length(); i++) {
+            String ch = String.valueOf(s.charAt(i));
+            Text c = smooth(ch);
+            float dy = (float) Math.sin(t * 4.0 + i * 0.45) * 1.6f;
+            m.pushMatrix();
+            m.translate(x, y + dy);
+            ctx.drawText(tr, c, 0, 0, rainbow(i * 0.035f, (int) (255 * alphaF)), true);
+            m.popMatrix();
+            x += tr.getWidth(c);
+        }
+    }
+
     /** Knop / schakelaar met eigen stijl. */
     public static final class Btn {
         public int x, y, w, h;
