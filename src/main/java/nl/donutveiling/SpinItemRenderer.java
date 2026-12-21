@@ -35,7 +35,8 @@ public class SpinItemRenderer extends SpecialGuiElementRenderer<SpinItemState> {
     protected void render(SpinItemState s, MatrixStack matrices) {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (s.offsetY() != 0) matrices.translate(0f, -s.offsetY() / s.scale(), 0f); // up/down float
-        matrices.multiply(new Quaternionf().rotateX(s.tilt()).rotateY(s.yaw()));
+        // half turn so the front faces you (like in the inventory)
+        matrices.multiply(new Quaternionf().rotateY((float) Math.PI).rotateX(-s.tilt()).rotateY(s.yaw()));
         mc.gameRenderer.getDiffuseLighting().setShaderLights(
                 s.item().isSideLit() ? DiffuseLighting.Type.ITEMS_3D : DiffuseLighting.Type.ITEMS_FLAT);
         s.item().render(matrices, mc.gameRenderer.getEntityRenderCommandQueue(),
