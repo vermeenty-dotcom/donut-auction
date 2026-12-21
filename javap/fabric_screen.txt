@@ -1,0 +1,157 @@
+Compiled from "ScreenMouseEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AfterMouseRelease {
+  public abstract boolean afterMouseRelease(net.minecraft.class_437, net.minecraft.class_11909, boolean);
+}
+Compiled from "ScreenKeyboardEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$BeforeKeyPress {
+  public abstract void beforeKeyPress(net.minecraft.class_437, net.minecraft.class_11908);
+}
+Compiled from "ScreenMouseEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AfterMouseDrag {
+  public abstract boolean afterMouseDrag(net.minecraft.class_437, net.minecraft.class_11909, double, double, boolean);
+}
+Compiled from "ScreenMouseEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AllowMouseDrag {
+  public abstract boolean allowMouseDrag(net.minecraft.class_437, net.minecraft.class_11909, double, double);
+}
+Compiled from "ScreenEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$BeforeRender {
+  public abstract void beforeRender(net.minecraft.class_437, net.minecraft.class_332, int, int, float);
+}
+Compiled from "ScreenMouseEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AllowMouseClick {
+  public abstract boolean allowMouseClick(net.minecraft.class_437, net.minecraft.class_11909);
+}
+Compiled from "Screens.java"
+public final class net.fabricmc.fabric.api.client.screen.v1.Screens {
+  public static java.util.List<net.minecraft.class_339> getButtons(net.minecraft.class_437);
+  public static net.minecraft.class_327 getTextRenderer(net.minecraft.class_437);
+  public static net.minecraft.class_310 getClient(net.minecraft.class_437);
+  private net.fabricmc.fabric.api.client.screen.v1.Screens();
+}
+Compiled from "ScreenKeyboardEvents.java"
+public final class net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents {
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$AllowKeyPress> allowKeyPress(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$BeforeKeyPress> beforeKeyPress(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$AfterKeyPress> afterKeyPress(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$AllowKeyRelease> allowKeyRelease(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$BeforeKeyRelease> beforeKeyRelease(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$AfterKeyRelease> afterKeyRelease(net.minecraft.class_437);
+  private net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.screen.v1.package-info {
+}
+Compiled from "ScreenEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterTick {
+  public abstract void afterTick(net.minecraft.class_437);
+}
+Compiled from "ScreenEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterInit {
+  public abstract void afterInit(net.minecraft.class_310, net.minecraft.class_437, int, int);
+}
+Compiled from "ScreenKeyboardEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$AfterKeyRelease {
+  public abstract void afterKeyRelease(net.minecraft.class_437, net.minecraft.class_11908);
+}
+Compiled from "ScreenMouseEvents.java"
+public final class net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents {
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AllowMouseClick> allowMouseClick(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$BeforeMouseClick> beforeMouseClick(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AfterMouseClick> afterMouseClick(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AllowMouseRelease> allowMouseRelease(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$BeforeMouseRelease> beforeMouseRelease(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AfterMouseRelease> afterMouseRelease(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AllowMouseDrag> allowMouseDrag(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$BeforeMouseDrag> beforeMouseDrag(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AfterMouseDrag> afterMouseDrag(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AllowMouseScroll> allowMouseScroll(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$BeforeMouseScroll> beforeMouseScroll(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AfterMouseScroll> afterMouseScroll(net.minecraft.class_437);
+  private net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents();
+}
+Compiled from "ScreenEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterBackground {
+  public abstract void afterBackground(net.minecraft.class_437, net.minecraft.class_332, int, int, float);
+}
+Compiled from "ScreenEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterRender {
+  public abstract void afterRender(net.minecraft.class_437, net.minecraft.class_332, int, int, float);
+}
+Compiled from "ScreenMouseEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$BeforeMouseClick {
+  public abstract void beforeMouseClick(net.minecraft.class_437, net.minecraft.class_11909);
+}
+Compiled from "ScreenKeyboardEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$BeforeKeyRelease {
+  public abstract void beforeKeyRelease(net.minecraft.class_437, net.minecraft.class_11908);
+}
+Compiled from "ScreenMouseEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$BeforeMouseScroll {
+  public abstract void beforeMouseScroll(net.minecraft.class_437, double, double, double, double);
+}
+Compiled from "ScreenEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$BeforeInit {
+  public abstract void beforeInit(net.minecraft.class_310, net.minecraft.class_437, int, int);
+}
+Compiled from "ScreenKeyboardEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$AllowKeyPress {
+  public abstract boolean allowKeyPress(net.minecraft.class_437, net.minecraft.class_11908);
+}
+Compiled from "ScreenMouseEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AllowMouseScroll {
+  public abstract boolean allowMouseScroll(net.minecraft.class_437, double, double, double, double);
+}
+Compiled from "ScreenEvents.java"
+public final class net.fabricmc.fabric.api.client.screen.v1.ScreenEvents {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$BeforeInit> BEFORE_INIT;
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterInit> AFTER_INIT;
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$Remove> remove(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$BeforeRender> beforeRender(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterBackground> afterBackground(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterRender> afterRender(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$BeforeTick> beforeTick(net.minecraft.class_437);
+  public static net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterTick> afterTick(net.minecraft.class_437);
+  private net.fabricmc.fabric.api.client.screen.v1.ScreenEvents();
+  private static net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterInit lambda$static$3(net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterInit[]);
+  private static void lambda$static$2(net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterInit[], net.minecraft.class_310, net.minecraft.class_437, int, int);
+  private static net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$BeforeInit lambda$static$1(net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$BeforeInit[]);
+  private static void lambda$static$0(net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$BeforeInit[], net.minecraft.class_310, net.minecraft.class_437, int, int);
+  static {};
+}
+Compiled from "ScreenMouseEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AfterMouseScroll {
+  public abstract boolean afterMouseScroll(net.minecraft.class_437, double, double, double, double, boolean);
+}
+Compiled from "ScreenMouseEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AfterMouseClick {
+  public abstract boolean afterMouseClick(net.minecraft.class_437, net.minecraft.class_11909, boolean);
+}
+Compiled from "ScreenEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$Remove {
+  public abstract void onRemove(net.minecraft.class_437);
+}
+Compiled from "ScreenMouseEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AllowMouseRelease {
+  public abstract boolean allowMouseRelease(net.minecraft.class_437, net.minecraft.class_11909);
+}
+Compiled from "ScreenMouseEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$BeforeMouseDrag {
+  public abstract void beforeMouseDrag(net.minecraft.class_437, net.minecraft.class_11909, double, double);
+}
+Compiled from "ScreenMouseEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$BeforeMouseRelease {
+  public abstract void beforeMouseRelease(net.minecraft.class_437, net.minecraft.class_11909);
+}
+Compiled from "ScreenEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$BeforeTick {
+  public abstract void beforeTick(net.minecraft.class_437);
+}
+Compiled from "ScreenKeyboardEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$AllowKeyRelease {
+  public abstract boolean allowKeyRelease(net.minecraft.class_437, net.minecraft.class_11908);
+}
+Compiled from "ScreenKeyboardEvents.java"
+public interface net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$AfterKeyPress {
+  public abstract void afterKeyPress(net.minecraft.class_437, net.minecraft.class_11908);
+}

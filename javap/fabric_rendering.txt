@@ -1,0 +1,85 @@
+Compiled from "HudRenderCallback.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback {
+  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback> EVENT;
+  public abstract void onHudRender(net.minecraft.class_332, net.minecraft.class_9779);
+  private static net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback lambda$static$1(net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback[]);
+  private static void lambda$static$0(net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback[], net.minecraft.class_332, net.minecraft.class_9779);
+  static {};
+}
+Compiled from "SpecialGuiElementRegistry.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry {
+  public net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry();
+  public static void register(net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry$Factory);
+}
+Compiled from "HudElement.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement {
+  public abstract void render(net.minecraft.class_332, net.minecraft.class_9779);
+}
+Compiled from "HudStatusBarHeightRegistry.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry {
+  public static void addLeft(net.minecraft.class_2960, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider);
+  public static void addRight(net.minecraft.class_2960, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider);
+  public static int getHeight(net.minecraft.class_2960);
+  private net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry();
+}
+Compiled from "package-info.java"
+interface net.fabricmc.fabric.api.client.rendering.v1.hud.package-info {
+}
+Compiled from "StatusBarHeightProvider.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider extends java.util.function.ToIntFunction<net.minecraft.class_1657> {
+  public abstract int getStatusBarHeight(net.minecraft.class_1657);
+  public default int applyAsInt(net.minecraft.class_1657);
+  public default int applyAsInt(java.lang.Object);
+}
+Compiled from "HudElementRegistry.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry {
+  public static void addFirst(net.minecraft.class_2960, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void addLast(net.minecraft.class_2960, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void attachElementBefore(net.minecraft.class_2960, net.minecraft.class_2960, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void attachElementAfter(net.minecraft.class_2960, net.minecraft.class_2960, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void removeElement(net.minecraft.class_2960);
+  public static void replaceElement(net.minecraft.class_2960, java.util.function.Function<net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement>);
+}
+Compiled from "VanillaHudElements.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements {
+  public static final net.minecraft.class_2960 MISC_OVERLAYS;
+  public static final net.minecraft.class_2960 CROSSHAIR;
+  public static final net.minecraft.class_2960 SPECTATOR_MENU;
+  public static final net.minecraft.class_2960 HOTBAR;
+  public static final net.minecraft.class_2960 ARMOR_BAR;
+  public static final net.minecraft.class_2960 HEALTH_BAR;
+  public static final net.minecraft.class_2960 FOOD_BAR;
+  public static final net.minecraft.class_2960 AIR_BAR;
+  public static final net.minecraft.class_2960 MOUNT_HEALTH;
+  public static final net.minecraft.class_2960 INFO_BAR;
+  public static final net.minecraft.class_2960 EXPERIENCE_LEVEL;
+  public static final net.minecraft.class_2960 HELD_ITEM_TOOLTIP;
+  public static final net.minecraft.class_2960 SPECTATOR_TOOLTIP;
+  public static final net.minecraft.class_2960 STATUS_EFFECTS;
+  public static final net.minecraft.class_2960 BOSS_BAR;
+  public static final net.minecraft.class_2960 SLEEP;
+  public static final net.minecraft.class_2960 DEMO_TIMER;
+  public static final net.minecraft.class_2960 SCOREBOARD;
+  public static final net.minecraft.class_2960 OVERLAY_MESSAGE;
+  public static final net.minecraft.class_2960 TITLE_AND_SUBTITLE;
+  public static final net.minecraft.class_2960 CHAT;
+  public static final net.minecraft.class_2960 PLAYER_LIST;
+  public static final net.minecraft.class_2960 SUBTITLES;
+  private net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements();
+  static {};
+}
+Compiled from "SpecialBlockRendererRegistry.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.SpecialBlockRendererRegistry {
+  private net.fabricmc.fabric.api.client.rendering.v1.SpecialBlockRendererRegistry();
+  public static void register(net.minecraft.class_2248, net.minecraft.class_10515$class_10516);
+}
+Compiled from "SpecialGuiElementRegistry.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry$Factory {
+  public abstract net.minecraft.class_11239<?> createSpecialRenderer(net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry$Context);
+}
+Compiled from "SpecialGuiElementRegistry.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry$Context {
+  public abstract net.minecraft.class_4597$class_4598 vertexConsumers();
+  public abstract net.minecraft.class_310 client();
+  public abstract net.minecraft.class_11659 orderedRenderCommandQueue();
+}
