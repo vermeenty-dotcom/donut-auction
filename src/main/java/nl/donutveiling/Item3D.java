@@ -2,7 +2,8 @@ package nl.donutveiling;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.ingame.InventoryScreen;
+import net.minecraft.client.render.entity.state.EntityRenderState;
+import nl.donutveiling.mixin.InventoryScreenInvoker;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.decoration.ArmorStandEntity;
@@ -52,11 +53,11 @@ public final class Item3D {
                 ArmorStandEntity e = stand(stack);
                 if (e != null) {
                     int half = (int) (size * 0.95f) + 2;
-                    int pxPerBlock = (int) (size / 0.62f * VeilingConfig.INSTANCE.item3DScale);
+                    float pxPerBlock = size / 0.62f * VeilingConfig.INSTANCE.item3DScale;
                     Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI).rotateX(tilt).rotateY((float) Math.PI + yaw);
                     Vector3f tr = new Vector3f(0, VeilingConfig.INSTANCE.item3DHeadY, 0);
-                    var st = InventoryScreen.drawEntity(e);
-                    ctx.addEntity();
+                    EntityRenderState st = InventoryScreenInvoker.donutveiling$renderState(e);
+                    ctx.addEntity(st, pxPerBlock, tr, rot, null, cx - half, cy - half, cx + half, cy + half);
                     return;
                 }
             } catch (Throwable t) {
