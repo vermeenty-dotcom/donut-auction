@@ -1,0 +1,41 @@
+name: Dump
+on:
+  push:
+    branches: [tools]
+permissions:
+  contents: write
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: chmod +x gradlew && ./gradlew genSources --no-daemon -q || true
+      - name: collect
+        shell: bash
+        run: |
+          mkdir -p /tmp/out/src /tmp/out/javap
+          SJ=$(find ~/.gradle .gradle -name "*sources.jar" 2>/dev/null | grep -i minecraft | grep -v fabric-api | head -1)
+          echo "$SJ" > /tmp/out/sj.txt
+          mkdir /tmp/mc && cd /tmp/mc && unzip -q "$SJ"
+          find . -name "*.java" | sort > /tmp/out/all_files.txt
+          for n in DrawContext GuiRenderer SpecialGuiElementRenderer OversizedItemGuiElementRenderer SpecialGuiElementRenderState ItemGuiElementRenderState KeyBinding Screen ClickableWidget TextFieldWidget ButtonWidget PressableWidget Click KeyInput CharInput MouseInput ItemRenderState GuiRenderState ScreenRect PlayerSkinGuiElementRenderer EntityGuiElementRenderer BookModelGuiElementRenderer InventoryScreen Element ParentElement; do
+            find . -name "$n.java" -exec cp {} /tmp/out/src/ \;
+          done
+          cd $GITHUB_WORKSPACE
+          FJ=$(find ~/.gradle .gradle -name "*.jar" 2>/dev/null | grep -E "rendering-v1" | grep -v sources | head -1)
+          echo "$FJ" >> /tmp/out/sj.txt
+          unzip -l "$FJ" | awk '{print $4}' | grep class > /tmp/out/fabric_render_classes.txt
+          mkdir /tmp/fj && cd /tmp/fj && unzip -q "$FJ"
+          for c in $(find . -name "*.class" | grep -iE "gui|hud|special" | grep -v impl | grep -v mixin); do javap -p -cp . "${c#./}" >> /tmp/out/javap/fabric_rendering.txt 2>&1; done
+          FS=$(find ~/.gradle .gradle -name "*.jar" 2>/dev/null | grep -E "screen-api-v1" | grep -v sources | head -1)
+          mkdir /tmp/fs && cd /tmp/fs && unzip -q "$FS"
+          for c in $(find . -name "*.class" | grep -v impl | grep -v mixin); do javap -p -cp . "${c#./}" >> /tmp/out/javap/fabric_screen.txt 2>&1; done
+          FK=$(find ~/.gradle .gradle -name "*.jar" 2>/dev/null | grep -E "key-binding-api-v1" | grep -v sources | head -1)
+          mkdir /tmp/fk && cd /tmp/fk && unzip -q "$FK"
+          for c in $(find . -name "*.class" | grep -v impl | grep -v mixin); do javap -p -cp . "${c#./}" >> /tmp/out/javap/fabric_key.txt 2>&1; done
+          cd /tmp/out && git init -q -b dump && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm dump
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" dump
