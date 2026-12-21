@@ -324,7 +324,7 @@ public class AuctionScreen extends Screen {
         int rx = x0 + 186, rw = W - 186 - 10;
         int pcx = rx + 28, pcy = y0 + 54;
         if (AuctionState.active && !AuctionState.item.isEmpty()) {
-            Item3D.draw(ctx, AuctionState.item, pcx, pcy, 34, t * 1.4f, 0.15f);
+            Item3D.draw(ctx, AuctionState.item, pcx, pcy, 30, t * 1.4f, 0.15f);
             Text name = AuctionState.item.getName();
             String n = name.getString();
             int maxW = rw - 58;

@@ -28,8 +28,8 @@ public class VeilingConfig {
     public int selectKey = GLFW.GLFW_KEY_B;
     /** Hoogte van het zwevende item (0 = bovenkant scherm, 1 = onderkant). */
     public float height = 0.27f;
-    public float itemScale = 2.6f;
-    public int configVersion = 2;
+    public float itemScale = 2.2f;
+    public int configVersion = 3;
     /** Toets om het menu te openen (standaard Right Shift). */
     public int menuKey = GLFW.GLFW_KEY_RIGHT_SHIFT;
     /** Timer in seconden en de stream delay erna. */
@@ -37,8 +37,6 @@ public class VeilingConfig {
     public int delaySeconds = 10;
     /** Item echt in 3D tekenen (scherp, draait echt). Zet op false als het raar staat. */
     public boolean render3D = true;
-    public float item3DScale = 1.0f;
-    public float item3DHeadY = 1.75f;
 
     /**
      * Chatberichten die een betaling betekenen. Gebruik de groepen (?<name>) en (?<amount>).
@@ -72,9 +70,10 @@ public class VeilingConfig {
                 try (Reader r = Files.newBufferedReader(FILE)) {
                     VeilingConfig c = GSON.fromJson(r, VeilingConfig.class);
                     if (c != null) {
-                        if (c.configVersion < 2) {
-                            c.itemScale = 2.6f;
-                            c.configVersion = 2;
+                        if (c.configVersion < 3) {
+                            c.itemScale = 2.2f;
+                            c.render3D = true;
+                            c.configVersion = 3;
                         }
                         INSTANCE = c;
                     }

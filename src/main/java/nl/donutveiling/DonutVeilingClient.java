@@ -32,6 +32,9 @@ public class DonutVeilingClient implements ClientModInitializer {
     public void onInitializeClient() {
         VeilingConfig.load();
 
+        // Sharp 3D item renderer for the GUI
+        net.fabricmc.fabric.api.client.rendering.v1.SpecialGuiElementRegistry.register(ctx -> new SpinItemRenderer(ctx.vertexConsumers()));
+
         // Zwevend item + biedingen op je scherm
         HudElementRegistry.addLast(Identifier.of(MOD_ID, "veiling"), AuctionHud::render);
 
